@@ -64,7 +64,7 @@ for c in cases:
  rows=''.join(f'<article><h3>{i}. {E(x["scene"])} · {x["time"]} s</h3><p><b>Imagem:</b> {E(x["image_prompt"])}</p><p><b>Movimento:</b> {E(x["motion"])}</p><p><b>Conferência:</b> {E(x["review"])}</p></article>' for i,x in enumerate(c['rows'],1))
  parts.append(f'<section id="{c["slug"]}"><h2>{E(c["title"])}</h2><p><b>Ficha fixa:</b> {E(c["fixed"])}</p><img src="assets/img/aula-{c["image"]}.webp" width="1280" height="720" alt="Referência ilustrativa do caso {E(c["title"])}"><p class="small">Imagem didática do Codex; não é quadro extraído de campanha produzida.</p>{rows}<p><b>Som:</b> {E(c["voice"])}</p><p><b>Pronto:</b> {E(c["check"])}</p></section>')
  txt+=['\n'+c['title'],c['fixed']]+[f'{i}. {x["time"]}s — {x["scene"]}\nImagem: {x["image_prompt"]}\nMovimento: {x["motion"]}\nConferência: {x["review"]}' for i,x in enumerate(c['rows'],1)]+['Som: '+c['voice'],'Pronto: '+c['check']]
-credit='Carefree — Kevin MacLeod (incompetech.com). Licença CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Trecho inicial de 20 segundos, convertido para MP3. Fonte: https://incompetech.com/music/royalty-free/index.html?gt=&isrc=USUAN1400037. Obtido pelo INEMAVOX em 25/09/2026. Se alterar volume, duração ou aplicar fades, acrescente essa informação ao crédito.'
+credit='Carefree — Kevin MacLeod (incompetech.com). Licença CC BY 4.0: https://creativecommons.org/licenses/by/4.0/. Trecho inicial de 20 segundos, convertido para MP3. Fonte: https://incompetech.com/music/royalty-free/index.html?gt=&isrc=USUAN1400037. Obtido pelo ARCKHÉVOX em 25/09/2026. Se alterar volume, duração ou aplicar fades, acrescente essa informação ao crédito.'
 process='''CASO:
 CENA:
 ARQUIVO E TENTATIVA:
