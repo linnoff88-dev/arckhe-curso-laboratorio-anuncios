@@ -3,13 +3,44 @@
 <!-- LANDING formato-curso v6 — usa assets/aula.css (mesmos tokens, tema papel).
      A lista de aulas entre os marcadores AULAS é preenchida pelo montar-curso.py. Troque os [ ]. -->
 <html data-theme="papel" lang="pt-BR">
-<head>
+<head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Laboratório de Anúncios com IA v6.2 · ARCKHÉ PRO</title>
+<title>Laboratório de Anúncios com IA v6.2 · ARCKHÉ</title>
 <meta content="Seis casos autorais de produção, do roteiro à revisão." name="description"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&amp;family=Inter:wght@400;500;600;700&amp;family=Atkinson+Hyperlegible&amp;display=swap" rel="stylesheet"/>
 <link href="assets/aula.css" rel="stylesheet"/>
 <style>
   .l-hero{padding:32px 0 8px}
@@ -29,7 +60,7 @@
   @media(max-width:640px){.pq{grid-template-columns:1fr}}
 </style>
 <link data-nome="Português" href="landing.html" hreflang="pt-BR" rel="alternate"/><link data-nome="English" href="en/landing.html" hreflang="en" rel="alternate"/><link data-nome="Español" href="es/landing.html" hreflang="es" rel="alternate"/></head>
-<body><header class="bar"><div class="bar-inner"><span class="brand"><a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ</a><a class="pro" href="https://linnoff88-dev.github.io/arckhe-ai/">PRO</a><span class="course">Anúncios v6.2</span></span><a class="btn" href="curso.html#trilha">entrar no curso</a><nav aria-label="Idioma" class="langs" style="display:flex;gap:10px;flex-wrap:wrap;font-size:14px;padding:8px 0"><a aria-current="page" href="landing.html">Português</a><a href="en/landing.html">English</a><a href="es/landing.html">Español</a></nav></div></header><main class="wrap"><section class="l-hero"><p class="kicker">Produção · v6.2 · curso gratuito</p><h1>Desmonte a ideia. <em>Construa o anúncio.</em></h1><p class="lead">Seis casos autorais para ligar roteiro, referências, movimento, som e revisão.</p><a class="big" href="curso.html#trilha">começar agora →</a><p class="l-sub">8 módulos · 24 aulas de ~15 minutos · produção completa estimada em 28–40 horas, além das filas</p><figure class="cena"><img alt="Diretora e lojista planejam um anúncio com referências." height="720" src="assets/img/trilha.webp" width="1280"/></figure></section>
+<body><div class="rc-panel" role="region" aria-label="Ajustes de leitura" translate="no"><div class="rc-group" role="group" aria-label="Tema"><button type="button" class="rc-btn" data-arckhe-set-theme="papel">Papel</button><button type="button" class="rc-btn" data-arckhe-set-theme="sepia">Sepia</button><button type="button" class="rc-btn" data-arckhe-set-theme="escuro">Escuro</button></div> <div class="rc-group" role="group" aria-label="Fonte"><button type="button" class="rc-btn" data-arckhe-set-font="serif">Serif</button><button type="button" class="rc-btn" data-arckhe-set-font="sans">Sans</button><button type="button" class="rc-btn" data-arckhe-set-font="hyperlegible" title="Atkinson Hyperlegible — legibilidade máxima">Aa↹</button></div> <div class="rc-group" role="group" aria-label="Tamanho do texto"><button type="button" class="rc-btn" data-arckhe-set-fontscale="100">A</button><button type="button" class="rc-btn" data-arckhe-set-fontscale="112">A+</button><button type="button" class="rc-btn" data-arckhe-set-fontscale="125">A++</button></div> <div class="rc-group" role="group" aria-label="Largura da linha"><button type="button" class="rc-btn" data-arckhe-set-linewidth="62">Estreito</button><button type="button" class="rc-btn" data-arckhe-set-linewidth="66">Medio</button><button type="button" class="rc-btn" data-arckhe-set-linewidth="70">Largo</button></div></div><header class="bar"><div class="bar-inner"><span class="brand"><a class="mark" href="https://linnoff88-dev.github.io/arckhe-ai/">ARCKHÉ</a><span class="course">Anúncios v6.2</span></span><a class="btn" href="curso.html#trilha">entrar no curso</a><nav aria-label="Idioma" class="langs" style="display:flex;gap:10px;flex-wrap:wrap;font-size:14px;padding:8px 0"><a aria-current="page" href="landing.html">Português</a><a href="en/landing.html">English</a><a href="es/landing.html">Español</a></nav></div></header><main class="wrap"><section class="l-hero"><p class="kicker">Produção · v6.2 · curso gratuito</p><h1>Desmonte a ideia. <em>Construa o anúncio.</em></h1><p class="lead">Seis casos autorais para ligar roteiro, referências, movimento, som e revisão.</p><a class="big" href="curso.html#trilha">começar agora →</a><p class="l-sub">8 módulos · 24 aulas de ~15 minutos · produção completa estimada em 28–40 horas, além das filas</p><figure class="cena"><img alt="Diretora e lojista planejam um anúncio com referências." height="720" src="assets/img/trilha.webp" width="1280"/></figure></section>
 <section class="l-sec"><h2>Seis formatos para praticar</h2><div class="res"><div><b>Lume e Vento</b>Narração em nove cenas e percurso musical encadeado.</div><div><b>Senda e Pulso</b>Produto com cinco planos e movimento esportivo com escopo reduzido.</div><div><b>Arquivo e Dobra</b>Primeira pessoa com referências e demonstração com personagem fictício.</div></div></section>
 <section class="l-sec"><h2>Um laboratório de produção</h2><p>Mila, diretora de 37 anos, e Paulo, lojista de 54 anos, conduzem seis casos fictícios. Você produz uma primeira versão de cada caso e escolhe uma para acabamento. A entrega reúne seis estudos em MP4, uma versão final revisada e as fontes organizadas.</p><p><a href="caderno.html">Abrir os roteiros, fichas e a faixa de estudo</a> · <a href="galeria.html">Ver referências didáticas do Codex</a>.</p><p>As imagens explicam decisões e não são quadros extraídos de campanhas renderizadas. O kit contém roteiros, referências e áudio; os clipes e anúncios são produzidos durante suas atividades.</p></section>
 <section class="l-sec"><h2>Antes de começar</h2><p>Você precisa saber gerar uma imagem, salvar um clipe e fazer cortes básicos num editor. Se ainda não fez isso, comece pelos cursos de <a href="https://linnoff88-dev.github.io/arckhe-curso-prompting-imagem/">Prompting de Imagem</a>, <a href="https://linnoff88-dev.github.io/arckhe-curso-kling-ai/">Kling AI</a> e <a href="https://linnoff88-dev.github.io/arckhe-curso-capcut-ia/">CapCut</a>. O laboratório integra essas habilidades.</p><p>Use um computador, gerador de imagens, gerador de vídeo e editor. Confira créditos, planos e recursos disponíveis antes de produzir. Ferramentas externas e filas não estão incluídas. Os dez minutos de prática são um recorte; a produção completa exige tempo adicional.</p><p>Os casos não prometem vendas, alcance, desempenho de produto ou anúncio pronto em dez minutos. Identifique as demonstrações fictícias. Uma etapa sem o arquivo exigido permanece pendente.</p><p>O progresso fica neste navegador. Guarde uma cópia pela jornada. O curso reúne leitura, exemplos e atividades; não são videoaulas gravadas.</p></section>
@@ -173,8 +204,49 @@
 </details>
 </div>
 <script>(function(){function abre(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;d.scrollIntoView();}}abre();addEventListener("hashchange",abre);})();</script>
-<!--/AULAS--></section><section class="l-sec"><h2>Comece pela mensagem</h2><a class="big" href="curso.html#aula-1">abrir a primeira aula →</a></section></main><footer class="wrap">Laboratório de Anúncios v6.2 · ARCKHÉ PRO
-<!-- inema-backlink:v1 -->
-<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://www.inema.club/cursos/298-laboratorio-de-anuncios-com-ia-6-cases-desmontados/" style="color:inherit;text-decoration:underline">Ficha completa deste curso no ARCKHÉ</a> · <a href="https://www.inema.club/aprender-inteligencia-artificial/" style="color:inherit;text-decoration:underline">Guia: como aprender inteligência artificial</a></p>
-<!-- /inema-backlink:v1 -->
-</footer></body></html>
+<!--/AULAS--></section><section class="l-sec"><h2>Comece pela mensagem</h2><a class="big" href="curso.html#aula-1">abrir a primeira aula →</a></section></main><footer class="wrap">Laboratório de Anúncios v6.2 · Arckhé
+<!-- arckhe-backlink:v1 -->
+<p style="display:block;width:100%;text-align:center;font-size:.85rem;margin:.75rem 0 0;opacity:.85"><a href="https://linnoff88-dev.github.io/arckhe-curso-laboratorio-anuncios/" style="color:inherit;text-decoration:underline">Ficha completa deste curso no Arckhé</a> · <a href="https://linnoff88-dev.github.io/arckhe-curso-laboratorio-anuncios/" style="color:inherit;text-decoration:underline">Guia: como aprender inteligência artificial</a></p>
+<!-- /arckhe-backlink:v1 -->
+</footer><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>
