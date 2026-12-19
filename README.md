@@ -31,9 +31,9 @@ EvidÃªncias em `context/validacao-i18n.md`. RevisÃµes por agentes sÃ£o sim
 <!-- arckhe-backlink:v1 -->
 ## Mais no ARCKHÉ
 
-- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-curso-laboratorio-anuncios/)
-- [Guia: como aprender inteligÃªncia artificial](https://linnoff88-dev.github.io/arckhe-curso-laboratorio-anuncios/)
-- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-curso-laboratorio-anuncios/)
+- [Ficha completa deste curso](https://linnoff88-dev.github.io/arckhe-curso-laboratorio-anuncios/guia/)
+- [Guia: como aprender inteligÃªncia artificial](https://linnoff88-dev.github.io/arckhe-curso-laboratorio-anuncios/guia/)
+- [Todos os cursos](https://linnoff88-dev.github.io/arckhe-curso-laboratorio-anuncios/guia/)
 <!-- /arckhe-backlink:v1 -->
 
 ---
